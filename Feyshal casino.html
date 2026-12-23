@@ -141,6 +141,78 @@ canvas{max-width:100%}
 .avatar-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}
 .av-pick{width:100%;aspect-ratio:1;background:#0d1018;border:2px solid #2c344a;border-radius:10px;cursor:pointer;font-size:24px;display:flex;align-items:center;justify-content:center}
 .av-pick:hover{border-color:#ffd700;background:#1c2130}
+/* === Адаптация под телефон === */
+@media (max-width: 820px) {
+  html, body {
+    height: auto !important;
+    min-height: 100vh !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+  }
+  #topbar {
+    height: auto !important;
+    min-height: 56px;
+    padding: 8px 10px !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+  }
+  .logo { font-size: 18px !important; }
+  .bal-item { font-size: 11px !important; padding: 4px 6px !important; }
+
+  /* Все блоки под шапкой ставим друг под другом */
+  body > div:not(#pre):not(#topbar),
+  main, .layout, .game-layout, .main, .content, .workspace {
+    display: flex !important;
+    flex-direction: column !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    padding: 10px !important;
+    gap: 12px !important;
+  }
+
+  /* Панель со ставками — компактная и на всю ширину */
+  .panel, .sidebar, .controls, .left-panel, .bet-panel,
+  main > div:first-child, .layout > div:first-child,
+  .game-layout > div:first-child,
+  body > div:not(#pre):not(#topbar) > div:first-child {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    flex: none !important;
+    padding: 12px !important;
+  }
+
+  /* Игровое поле — ниже кнопок, на всю ширину экрана */
+  .game, .game-area, .game-panel, .stage, .board, .right-panel,
+  main > div:last-child, .layout > div:last-child,
+  .game-layout > div:last-child,
+  body > div:not(#pre):not(#topbar) > div:last-child {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    min-height: 300px !important;
+    flex: none !important;
+    overflow: visible !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  /* Колесо и слоты подгоняем под ширину телефона */
+  canvas, svg, .wheel, .reels, .slot, .slot-board, .reel-container, #wheel, #gameCanvas {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+  .reels {
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    width: 100% !important;
+  }
+}
 </style>
 </head>
 <body>
